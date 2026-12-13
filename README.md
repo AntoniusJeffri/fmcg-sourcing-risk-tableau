@@ -1,8 +1,5 @@
 # FMCG Sourcing Risk Analysis: Climate Change and Indonesia's Food Supply Chain (Tableau)
 
-> A Tableau data story that tells an FMCG procurement team which Indonesian provinces are safe to source
-> raw food materials from, which need a buffer stock, and when to lock prices before local food prices rise.
-
 [![Tableau Public](https://img.shields.io/badge/Tableau%20Public-View%20the%20story-E97627?logo=tableau&logoColor=white)](https://public.tableau.com/views/FinalProjectTableuT/Story2)
 ![Tableau](https://img.shields.io/badge/Tableau-Desktop-1F77B4)
 ![Method](https://img.shields.io/badge/Method-CRISP--DM-2E7D32)
