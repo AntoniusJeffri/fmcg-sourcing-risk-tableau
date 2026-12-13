@@ -1,0 +1,7 @@
+*.twbx
+*.twb
+*.csv
+*.xlsx
+*.hyper
+data/
+~$*

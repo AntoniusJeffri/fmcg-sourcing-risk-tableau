@@ -1,0 +1,76 @@
+// Tableau calculated fields from the "Final Project Tableu T" workbook.
+// Internal field IDs (Calculation_...) have been replaced with their captions.
+// Field names and category labels are in Indonesian, as in the dataset.
+
+// ---- Buffer_Stock_FMCG ----
+IF [IRGSC] >= 55 THEN "Buffer Stock 3 Bulan"
+ELSEIF [IRGSC] >= 45 THEN "Buffer Stock 2 Bulan"
+ELSEIF [IRGSC] >= 35 THEN "Buffer Stock 1 Bulan"
+ELSE "Stok Normal"
+END
+
+// ---- IRGSC ----
+(AVG([Risiko_Banjir_Score]) * 0.3) + 
+(AVG([Risiko_Kekeringan_Score]) * 0.3) + 
+(AVG([Frekuensi_Kejadian_Ekstrem]) * 0.2) + 
+(AVG([Gagal_Panen_Pct]) * 0.2)
+
+// ---- IRGSC_Row ----
+([Risiko_Banjir_Score] * 0.3)
++
+([Risiko_Kekeringan_Score] * 0.3)
++
+([Frekuensi_Kejadian_Ekstrem] * 0.2)
++
+([Gagal_Panen_Pct] * 0.2)
+
+// ---- ISSB ----
+AVG([Hasil_Panen_TonPerHa]) / 
+(AVG([Anomali_Suhu_C]) + AVG([Frekuensi_Kejadian_Ekstrem]) + AVG([Gagal_Panen_Pct]))
+
+// ---- ISSB_Row ----
+([Indeks_Ketahanan_Pangan] * 0.4)
++
+([Cakupan_Irigasi_Pct] * 0.2)
++
+((100 - [Gagal_Panen_Pct]) * 0.2)
++
+((100 - [Frekuensi_Kejadian_Ekstrem]) * 0.2)
+
+// ---- Kategori_Risiko_Prediksi ----
+IF AVG([Prediksi_Risiko_Supply_FMCG_Row]) < 28 THEN "Risiko Rendah"
+ELSEIF AVG([Prediksi_Risiko_Supply_FMCG_Row]) < 31 THEN "Risiko Sedang"
+ELSE "Risiko Tinggi"
+END
+
+// ---- Kategori_Risiko_Supply_FMCG ----
+IF [Prediksi_Risiko_Supply_FMCG_Row] < 52 THEN "Aman"
+ELSEIF [Prediksi_Risiko_Supply_FMCG_Row] < 64 THEN "Waspada"
+ELSE "Risiko Tinggi"
+END
+
+// ---- Prediksi_Risiko_Supply_FMCG_Row ----
+([IRGSC_Row] * 0.6) + ((100 - [ISSB_Row]) * 0.4)
+
+// ---- Rekomendasi Sourcing ----
+IF AVG([Gagal_Panen_Pct]) >= 10 THEN "Zona Merah (Hindari Kontrak)"
+ELSEIF AVG([Gagal_Panen_Pct]) <= 5 AND AVG([Indeks_Ketahanan_Pangan]) > 60 THEN "Zona Hijau (Prioritas Pembelian)"
+ELSE "Zona Kuning (Kontrak Jangka Pendek)"
+END
+
+// ---- Rekomendasi_Sourcing_FMCG ----
+IF [ISSB] >= 23 AND [IRGSC] < 45 THEN "Prioritas Sourcing"
+ELSEIF [ISSB] >= 23 AND [IRGSC] >= 45 THEN "Sourcing + Buffer Stock"
+ELSEIF [ISSB] < 23 AND [IRGSC] < 45 THEN "Supplier Cadangan"
+ELSE "Hindari / Cari Alternatif"
+END
+
+// ---- Skor Risiko Gabungan ----
+([Risiko_Banjir_Score] + [Risiko_Kekeringan_Score]) / 2
+
+// ---- Skor_Keamanan_Sourcing ----
+100 - [Prediksi_Risiko_Supply_FMCG_Row]
+
+// ---- Tanggal ----
+MAKEDATE(INT([Tahun]), 1, 1)
+
